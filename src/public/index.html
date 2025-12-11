@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌡️ Конвертер температур</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-thermometer-half"></i> Конвертер температур</h1>
+            <p class="subtitle">Конвертация между Цельсием, Фаренгейтом и Кельвином</p>
+        </header>
+
+        <main>
+            <div class="converter-card">
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="value"><i class="fas fa-temperature-high"></i> Температура:</label>
+                        <input type="number" id="value" placeholder="Введите значение" step="0.01" value="25">
+                    </div>
+                    
+                    <div class="scale-selectors">
+                        <div class="scale-group">
+                            <label for="from"><i class="fas fa-arrow-right"></i> Из:</label>
+                            <select id="from">
+                                <option value="C">Цельсий (°C)</option>
+                                <option value="F">Фаренгейт (°F)</option>
+                                <option value="K">Кельвин (K)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="swap-button">
+                            <button id="swapBtn" title="Поменять шкалы местами">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="scale-group">
+                            <label for="to"><i class="fas fa-arrow-left"></i> В:</label>
+                            <select id="to">
+                                <option value="F">Фаренгейт (°F)</option>
+                                <option value="C">Цельсий (°C)</option>
+                                <option value="K">Кельвин (K)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-buttons">
+                        <p>Быстрый выбор:</p>
+                        <div class="button-group">
+                            <button class="quick-btn" data-from="C" data-to="F">°C → °F</button>
+                            <button class="quick-btn" data-from="F" data-to="C">°F → °C</button>
+                            <button class="quick-btn" data-from="C" data-to="K">°C → K</button>
+                            <button class="quick-btn" data-from="K" data-to="C">K → °C</button>
+                        </div>
+                    </div>
+                    
+                    <div class="actions">
+                        <button id="convertBtn" class="btn-primary">
+                            <i class="fas fa-sync-alt"></i> Конвертировать
+                        </button>
+                        <button id="apiTestBtn" class="btn-secondary">
+                            <i class="fas fa-code"></i> Протестировать API
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="result-section">
+                    <h3><i class="fas fa-calculator"></i> Результат:</h3>
+                    <div id="result" class="result-display">
+                        <div class="result-placeholder">
+                            <i class="fas fa-arrow-circle-right"></i>
+                            <p>Введите значение и нажмите "Конвертировать"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="formula-section">
+                        <h4><i class="fas fa-square-root-alt"></i> Формула:</h4>
+                        <div id="formula" class="formula-display">
+                            Ожидание данных...
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="examples">
+                    <h4><i class="fas fa-lightbulb"></i> Примеры использования API:</h4>
+                    <div class="api-examples">
+                        <code>GET /api/convert?value=100&from=C&to=F</code>
+                        <code>GET /api/convert/C/F/100</code>
+                        <code>POST /api/convert { "value": 0, "from": "C", "to": "K" }</code>
+                        <code>GET /api/history?limit=5</code>
+                        <code>DELETE /api/history</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="history-section">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> История конвертаций</h3>
+                    <div>
+                        <button id="refreshHistory" class="btn-small" title="Обновить">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button id="clearHistory" class="btn-small btn-danger" title="Очистить историю">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="history" class="history-list">
+                    <!-- История будет загружена здесь -->
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Express.js Конвертер температур | Контрольная работа №5 | Вариант 6</p>
+            <p class="api-info">
+                <i class="fas fa-server"></i> API доступно по: 
+                <a href="/api/convert?value=25&from=C&to=F" target="_blank">/api/convert</a>
+            </p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
